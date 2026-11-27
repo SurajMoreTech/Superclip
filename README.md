@@ -2,7 +2,7 @@
 
 Turn a long recording into short vertical videos. Paste a supported YouTube, Twitch, or Kick recording URL, or upload a local video. Superclip transcribes the audio, uses an LLM to select and score promising moments, reframes the speaker into vertical 9:16 with word-synced captions and optional dynamic edits, and stores the clips in a library where you can preview, edit, export, or publish them.
 
-Developed by [@SurajMoreTech](https://github.com/SurajMoreTech). [Repository](https://github.com/SurajMoreTech/Superclip) · [Report an issue](https://github.com/SurajMoreTech/Superclip/issues) · [Documentation](docs/README.md)
+Developed by [@SurajMoreTech](https://github.com/SurajMoreTech). [Repository](https://github.com/SurajMoreTech/Superclip) · [Report an issue](https://github.com/SurajMoreTech/Superclip/issues)
 
 Superclip is a **modified version of SupoClip**. [Original SupoClip repository](https://github.com/FujiwaraChoki/supoclip) · [Original SupoClip website](https://www.supoclip.com/)
 
@@ -15,7 +15,7 @@ Superclip is a **modified version of SupoClip**. [Original SupoClip repository](
 - [AI Models, LLMs, and Transcription Engines](#ai-models-llms-and-transcription-engines)
 - [How Everything Works](#how-everything-works)
 - [Project File Structure](#project-file-structure)
-- [Install on Windows, macOS, or Linux](#install-on-windows-macOS-or-linux)
+- [Install on Windows, macOS, or Linux](#install-on-windows-macos-or-linux)
 - [Make Your First Clip](#make-your-first-clip)
 - [License and Credits](#license-and-credits)
 
@@ -77,7 +77,7 @@ Superclip uses `pydantic-ai` (`backend/src/ai.py`) with `provider:model` identif
 | `openai:` | `OPENAI_API_KEY` | `openai:gpt-5.2` | Structured output + vision support |
 | `anthropic:` | `ANTHROPIC_API_KEY` | `anthropic:claude-4-sonnet`, `claude-sonnet-5-5` (AI edit default) | Native structured output support |
 | `groq:` | `GROQ_API_KEY` | `groq:<model-id>` | OpenAI-compatible Groq inference endpoint |
-| `ollama:` | `OLLAMA_BASE_URL` (optional `OLLAMA_API_KEY`) | `ollama:gpt-oss:20b`, `ollama:qwen3.8:27b` | Free local inference (`http://localhost:11434/v1` locally, `http://host.docker.internal:11434/v1` in Docker) |
+| `ollama:` | `OLLAMA_BASE_URL` (optional `OLLAMA_API_KEY`) | `ollama:gpt-oss:20b`, `ollama:qwen3.8:27b` | Free local inference (`http://localhost:11434/v1`) |
 | `custom:` | `CUSTOM_AI_BASE_URL` (optional `CUSTOM_AI_API_KEY`) | `custom:<model-id>` | Any OpenAI-compatible HTTP endpoint |
 
 > **Per-role model routing:** Set `LLM` for highlight selection, `RERANK_LLM` for cross-window reranking on long videos, `AI_EDIT_MODEL` for natural-language editor commands, and `AI_MAIN_MODELS` / `AI_CHEAP_MODELS` / `AI_AUDIO_MODELS` in `/admin/ai` for automatic sequential fallback chains.
@@ -185,10 +185,8 @@ Superclip/
 ├── shared/fx/                   # Shared FX schemas, core runtime, and golden fixtures
 ├── mcp/                         # Python MCP server for Claude, Cursor, and MCP clients
 ├── scripts/                     # Native launcher (native-dashboard.mjs), workers, Deno setup, reframing tools
-├── docs/                        # Setup, architecture, configuration, API, and troubleshooting guides
 ├── deploy/                      # Serving rollout, render worker, and autoscaler configs
-├── observability/               # Vector logging pipeline config
-└── assets/                      # README banner & Blender render scripts
+└── observability/               # Vector logging pipeline config
 ```
 
 ---

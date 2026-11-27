@@ -4,7 +4,7 @@ const capture = Boolean(process.env.CAPTURE_THEME_SCREENSHOTS);
 async function shot(page: Page, name: string) {
   if (!capture) return;
   await page.waitForTimeout(800); // let entrance animations settle
-  await page.screenshot({ path: `../docs/screenshots/theme-toggle-${name}.png` });
+  await page.screenshot({ path: `test-results/screenshots/theme-toggle-${name}.png` });
 }
 
 const common = { user_id: "user", source_type: "youtube", status: "completed", clips_count: 3, updated_at: "2026-10-16T10:00:00Z" };

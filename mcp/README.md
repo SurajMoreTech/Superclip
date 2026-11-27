@@ -215,7 +215,7 @@ Auth precedence is: API key → signed headers → unsigned user id.
 | `/sse` + `/messages/` | Legacy HTTP+SSE. POST/DELETE, or a GET with `Mcp-Session-Id`, go to Streamable HTTP |
 | `/` | Same routing as `/sse`; a plain GET returns setup help as JSON |
 | `/health` | Liveness |
-| `/.well-known/oauth-protected-resource` (also `/mcp`, `/sse` suffixes), `/.well-known/oauth-authorization-server`, `/register`, `/authorize`, `/token` | OAuth for connectors, when `MCP_OAUTH_SECRET` is set (see [docs/mcp-oauth.md](../docs/mcp-oauth.md)) |
+| `/.well-known/oauth-protected-resource` (also `/mcp`, `/sse` suffixes), `/.well-known/oauth-authorization-server`, `/register`, `/authorize`, `/token` | OAuth for connectors, when `MCP_OAUTH_SECRET` is set (see [docs/mcp-oauth.md](https://github.com/FujiwaraChoki/supoclip/blob/6cb5e5705ac96b83757bff84176bbcb4d8e70430/docs/mcp-oauth.md)) |
 
 ```bash
 SUPOCLIP_API_URL=https://api.supoclip.com \

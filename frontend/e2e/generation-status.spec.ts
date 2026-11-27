@@ -44,7 +44,7 @@ for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
     if (process.env.CAPTURE_STATUS_SCREENSHOTS) {
-      await page.screenshot({ path: `../docs/screenshots/generation-status-${viewport.name}.png` });
+      await page.screenshot({ path: `test-results/screenshots/generation-status-${viewport.name}.png` });
     }
   });
 }

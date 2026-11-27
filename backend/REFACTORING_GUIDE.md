@@ -1,4 +1,4 @@
-> Historical migration notes. The migration is complete: `src.main:app` is now canonical and `src.main_refactored:app` is a compatibility alias. See [architecture](../docs/architecture.md) for the current layout.
+> Historical migration notes. The migration is complete: `src.main:app` is now canonical and `src.main_refactored:app` is a compatibility alias. See [architecture](https://github.com/FujiwaraChoki/supoclip/blob/6cb5e5705ac96b83757bff84176bbcb4d8e70430/docs/architecture.md) for the current layout.
 
 # Backend Refactoring Guide
 

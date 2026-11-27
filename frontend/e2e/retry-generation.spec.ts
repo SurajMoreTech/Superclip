@@ -93,7 +93,7 @@ for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "
     await expect(notice).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     if (process.env.CAPTURE_RECOVERY_SCREENSHOTS) {
-      await page.screenshot({ path: `../docs/screenshots/download-recovery-${viewport.name}.png`, fullPage: true });
+      await page.screenshot({ path: `test-results/screenshots/download-recovery-${viewport.name}.png`, fullPage: true });
     }
 
     current = { ...current, progress: 30, progress_message: "Generating transcript..." };

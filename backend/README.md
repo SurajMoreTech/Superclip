@@ -104,11 +104,11 @@ Notes:
 - If Apify is selected but unavailable or fails, the backend falls back to `yt-dlp`.
 - `APIFY_RUN_TIMEOUT_SECONDS` caps the Apify actor run time before Super Clip gives up.
 - `APIFY_EXPENSIVE_FALLBACKS` defaults to off, so only the primary actor runs. Set it to `true` to allow the configured fallback actors.
-- `YOUTUBE_PROXY_URL` inserts a residential-proxy yt-dlp attempt ahead of that chain and switches jobs to audio-then-sections. Video is capped at 1080p either way. Setup is in [docs/youtube-download.md](../docs/youtube-download.md).
+- `YOUTUBE_PROXY_URL` inserts a residential-proxy yt-dlp attempt ahead of that chain and switches jobs to audio-then-sections. Video is capped at 1080p either way. Setup is in [docs/youtube-download.md](https://github.com/FujiwaraChoki/supoclip/blob/6cb5e5705ac96b83757bff84176bbcb4d8e70430/docs/youtube-download.md).
 
 For an ordered verified provider pool and private S3 delivery, configure
 `APIFY_YOUTUBE_PROVIDERS` and the related private settings documented in
-[configuration](../docs/configuration.md). Legacy input adapters are `start_urls`,
+[configuration](https://github.com/FujiwaraChoki/supoclip/blob/6cb5e5705ac96b83757bff84176bbcb4d8e70430/docs/configuration.md). Legacy input adapters are `start_urls`,
 `progressive`, and `kv_videos`; use the contract expected by your chosen worker.
 
 ## YouTube Metadata Provider

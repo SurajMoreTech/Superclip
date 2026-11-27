@@ -29,7 +29,7 @@ for (const viewport of [{ name: "desktop", width: 1440, height: 900 }, { name: "
     await expect(page.getByRole("checkbox", { name: "Deselect Podcast (recut)", exact: true })).toBeChecked();
     expect(await page.locator('a[href^="/tasks/"]').evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual(["/tasks/new-cut", "/tasks/old-cut", "/tasks/standup"]);
     if (process.env.CAPTURE_LIBRARY_SCREENSHOTS) {
-      await page.screenshot({ path: `../docs/screenshots/library-video-groups-${viewport.name}.png`, fullPage: true });
+      await page.screenshot({ path: `test-results/screenshots/library-video-groups-${viewport.name}.png`, fullPage: true });
     }
     await page.getByPlaceholder("Search by title").fill("standup");
     await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Weekly standup"]);
