@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Super Clip Desktop</title>
+<style>*{box-sizing:border-box}body{background:#151a1a;color:#eff6f1;font:16px/1.55 system-ui;margin:0}main{max-width:640px;margin:7vh auto;padding:24px}h1{font-size:2.7rem;letter-spacing:-.055em;margin:0}h2{font-size:1.15rem;margin-top:2em}form{display:grid;gap:12px;background:#202927;padding:24px;border-radius:14px}input,button{width:100%;font:inherit;padding:10px;border-radius:6px}input{background:#121817;border:1px solid #668278;color:white}button{background:#a9e9c6;color:#103528;font-weight:700;border:0;cursor:pointer}button:disabled{opacity:.5}a{color:#afecca}small{color:#b6c8c0}</style>
+<main><h1>Super Clip Desktop</h1><p>Create up to three captioned Shorts on this PC.</p>
+<form id="form"><label>YouTube link<input id="url" type="url" placeholder="https://youtu.be/…"></label><label>Or choose a video<input id="file" type="file" accept="video/*"></label><button id="go">Generate Shorts</button><small>Local speech recognition · 360 × 640 · Speech-based selection</small></form>
+<p id="message" role="status"></p>
+<section id="model-settings"><h2>AI model settings</h2>
+<label><input style="width:auto" type="checkbox" id="enableAI"> Use Gemini for clip selection</label>
+<p><label>Gemini API key<input id="apiKey" type="password" autocomplete="new-password" placeholder="Use saved key or enter a new key"></label></p>
+<button type="button" id="discover">Test key &amp; find models</button>
+<p><label>Clip selection model <select id="model"></select></label></p>
+<button type="button" id="saveModel" disabled>Save selection</button><p id="modelMessage" role="status"></p></section>
+<h2>Recent clips</h2><div id="history"></div></main>
+<script>
+const el=id=>document.getElementById(id);let sending=false;
+async function configure(action){
+ const result=await fetch('/model-settings/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:el('apiKey').value,model:el('model').value})});
+ const data=await result.json();if(!result.ok)throw Error(data.detail||'Model settings unavailable');
+ el('model').replaceChildren(...data.models.map(id=>new Option(id,id)));if(data.models.includes(data.model))el('model').value=data.model;
+ el('saveModel').disabled=!data.models.length;el('modelMessage').textContent=action==='save'?'Saved '+data.model:('Key accepted. '+data.models.length+' text-generation models listed.');
+ if(action==='save'){el('apiKey').value='';el('enableAI').checked=true}
+}
+for(const [button,action] of [['discover','discover'],['saveModel','save']])el(button).onclick=async()=>{try{el(button).disabled=true;await configure(action)}catch(err){el('modelMessage').textContent=err.message}finally{el(button).disabled=false}};
+fetch('/model-settings').then(r=>r.json()).then(s=>{el('model').add(new Option(s.model,s.model));el('modelMessage').textContent=s.has_key?'Saved Gemini key available.':'Enter a Gemini API key to find models.'}).catch(()=>{});
+async function refresh(){try{const r=await fetch('/status');if(!r.ok)return;const s=await r.json();el('go').disabled=sending||s.busy;if(!sending&&(s.error||s.busy))el('message').textContent=s.error||'Processing your video…';else if(!sending&&el('message').textContent==='Processing your video…')el('message').textContent='Ready.';
+el('history').replaceChildren();for(const j of s.jobs){for(const n of j.clips){const a=document.createElement('a');a.href='/clips/'+encodeURIComponent(j.id)+'/'+encodeURIComponent(n);a.textContent=n+' · '+j.id.slice(0,8);a.target='_blank';const p=document.createElement('p');p.append(a);el('history').append(p)}}if(!el('history').children.length)el('history').textContent='Your finished clips will appear here.'}catch{}}
+el('form').onsubmit=async e=>{e.preventDefault();const f=el('file').files[0],u=el('url').value.trim();if(Boolean(f)===Boolean(u)){el('message').textContent='Choose one source: a link or a file.';return}sending=true;el('go').disabled=true;el('message').textContent=f?'Reading your file…':'Submitting…';try{const r=await fetch('/generate?ai='+(el('enableAI').checked?'1':'0'),{method:'POST',headers:{'Content-Type':f?'application/octet-stream':'text/plain'},body:f||u});if(!r.ok)throw Error((await r.json()).detail||'Submission failed');el('message').textContent='Processing your video…'}catch(err){el('message').textContent=err.message}finally{sending=false;refresh()}};refresh();setInterval(refresh,3000);
+</script></html>
