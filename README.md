@@ -184,9 +184,7 @@ Superclip/
 │   └── tests/                   # Pytest unit, integration, and live test suites
 ├── shared/fx/                   # Shared FX schemas, core runtime, and golden fixtures
 ├── mcp/                         # Python MCP server for Claude, Cursor, and MCP clients
-├── scripts/                     # Native launcher (native-dashboard.mjs), workers, Deno setup, reframing tools
-├── deploy/                      # Serving rollout, render worker, and autoscaler configs
-└── observability/               # Vector logging pipeline config
+└── scripts/                     # Native launcher (native-dashboard.mjs), workers, Deno setup, reframing tools
 ```
 
 ---
