@@ -99,7 +99,6 @@ APP_SETTINGS_ENCRYPTION_KEY=and_another_one
       <h3>{t(`${slug}.install.build`)}</h3>
       <CodeBlock label={t(`${slug}.install.labelTerminal`)}>{`
 docker compose up -d --build
-# or: ./start.sh  (checks .env and Docker first, then does the same)
 `}</CodeBlock>
       <p>{t.rich(`${slug}.install.open`, { code })}</p>
 

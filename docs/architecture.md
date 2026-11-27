@@ -117,10 +117,11 @@ Current top-level layout:
 
 - `backend/`
 - `frontend/`
-- `docker-compose.yml`
 - `init.sql`
 - `.env.example`
-- `start.sh`
+- `Start-Dashboard.ps1`
+- `Start-Desktop.ps1`
+- `docker-compose.yml`
 
 ## Backend Architecture
 

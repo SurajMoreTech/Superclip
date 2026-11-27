@@ -15,9 +15,7 @@ Superclip is a **modified version of SupoClip**. [Original SupoClip repository](
 - [AI Models, LLMs, and Transcription Engines](#ai-models-llms-and-transcription-engines)
 - [How Everything Works](#how-everything-works)
 - [Project File Structure](#project-file-structure)
-- [Install on Windows, macOS, or Linux](#install-on-windows-macos-or-linux)
-  - [Option A: Native Desktop Dashboard (Recommended for Local Workstation)](#option-a-native-desktop-dashboard-recommended-for-local-workstation)
-  - [Option B: Docker Compose (Containerized Stack)](#option-b-docker-compose-containerized-stack)
+- [Install on Windows, macOS, or Linux](#install-on-windows-macOS-or-linux)
 - [Make Your First Clip](#make-your-first-clip)
 - [License and Credits](#license-and-credits)
 
@@ -146,15 +144,13 @@ flowchart TD
 Superclip/
 ├── .env.example                 # Placeholder-only environment template (copy to .env)
 ├── .gitignore                   # Excludes .env, logs, media, node_modules, .venv, DB dumps
-├── docker-compose.yml           # Full stack (frontend, backend, worker, postgres, redis)
 ├── init.sql                     # PostgreSQL schema bootstrap for a fresh empty database
 ├── Makefile                     # Lint, typecheck, unit/integration, and E2E test targets
-├── start.sh                     # One-command Docker startup script
 ├── Start-Dashboard.ps1          # Windows native dashboard launcher (no Docker)
 ├── Start-Desktop.ps1            # Standalone Windows desktop/CLI runner
-├── install_cron.sh              # Optional auto-update cron installer
+├── docker-compose.yml           # Container stack definition (kept for CI/optional Compose)
 ├── LICENSE                      # SupoClip Noncommercial Source License v1.1
-├── QUICKSTART.md                # Quick Docker setup walkthrough
+├── QUICKSTART.md                # Redirects to the native installation guide in README.md
 ├── frontend/                    # Next.js 15 + React 19 + Tailwind + Better Auth + Prisma
 │   ├── package.json             # Frontend dependencies & scripts (pnpm@10.27.0)
 │   ├── pnpm-lock.yaml           # Locked Node dependency graph
@@ -237,9 +233,9 @@ Copy the template once:
 
 ---
 
-### Option A: Native Desktop Dashboard (Recommended for Local Workstation)
+### 3. Install Dependencies and Start the Native Dashboard
 
-The native dashboard runs on **http://localhost:3001** and opens a local owner workspace automatically. Windows with Ubuntu under WSL is the configuration exercised on the maintainer's machine. The launcher also supports native PostgreSQL and Redis on Windows, macOS, and Linux when `DATABASE_URL` is configured in `.env`.
+The native dashboard runs without Docker on **http://localhost:3001** and opens a local owner workspace automatically. Windows with Ubuntu under WSL is the configuration exercised on the maintainer's machine. The launcher also supports native PostgreSQL and Redis on Windows, macOS, and Linux when `DATABASE_URL` is configured in `.env`.
 
 **Prerequisites:** Node.js `22.23.4` (or compatible), pnpm `10.27.0`, Python `3.11`, `uv`, `FFmpeg` with `ffprobe`, `Deno`, PostgreSQL (with the `uuid-ossp` extension available), and Redis. On Windows with WSL, install the backend tools, PostgreSQL, and Redis **inside Ubuntu**, and install Node.js and pnpm on Windows.
 
@@ -281,19 +277,6 @@ Open [http://localhost:3001](http://localhost:3001) and keep the launcher runnin
 
 ---
 
-### Option B: Docker Compose (Containerized Stack)
-
-If you prefer Docker (no local Python, FFmpeg, PostgreSQL, or Redis installation needed):
-
-```sh
-./start.sh
-# or: docker compose up -d --build
-```
-
-Docker Compose initializes PostgreSQL from [`init.sql`](init.sql) on first boot and starts the frontend (`http://localhost:3107` when `FRONTEND_PORT=3107` in `.env.example`, or `http://localhost:3001` if unset), FastAPI backend (`http://localhost:8000`), worker, PostgreSQL, and Redis. See [QUICKSTART.md](QUICKSTART.md) and [docs/setup.md](docs/setup.md) for details.
-
----
-
 ## Make Your First Clip
 
 1. Open **Create**, select a workflow (`highlights`, `series`, `topic`, `recap`, or `trailer`), and paste a YouTube, Twitch, or Kick VOD URL or upload a local video file.
@@ -301,7 +284,7 @@ Docker Compose initializes PostgreSQL from [`init.sql`](init.sql) on first boot 
 3. Open **Library** to preview, edit in the built-in studio, or export finished MP4 clips.
 4. To publish directly from **Social**, add your own platform OAuth credentials using the comments in [`.env.example`](.env.example), connect your own YouTube, TikTok, or Instagram account, review the clip, and confirm publishing.
 
-A fresh installation with a newly initialized database starts with an empty library. Native media is stored under `desktop-output/uploads/` by default, and Docker Compose uses persistent Docker volumes. Never commit `.env`, database dumps, OAuth tokens, logs, `desktop-output/`, or `Finished-Clips/`.
+A fresh installation with a newly initialized database starts with an empty library. Native media is stored under `desktop-output/uploads/` by default. Never commit `.env`, database dumps, OAuth tokens, logs, `desktop-output/`, or `Finished-Clips/`.
 
 ---
 

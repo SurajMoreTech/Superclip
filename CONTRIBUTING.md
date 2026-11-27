@@ -30,7 +30,7 @@ applies to the repository.
 
 ## Development
 
-See [README.md](README.md) and [CLAUDE.md](CLAUDE.md) for local development
+See [README.md](README.md) and [docs/development.md](docs/development.md) for local development
 instructions.
 
 ## Changelog

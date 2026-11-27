@@ -61,16 +61,8 @@ NEXT_PUBLIC_DATAFAST_ALLOW_LOCALHOST=false
 
 ### 3. Start the stack
 
-Fastest option:
-
 ```bash
-./start.sh
-```
-
-Manual equivalent:
-
-```bash
-docker-compose up -d --build
+docker compose up -d --build
 ```
 
 ### 4. Wait for services to become healthy

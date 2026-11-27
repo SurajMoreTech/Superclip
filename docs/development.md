@@ -14,10 +14,10 @@ Current repository structure:
   - Next.js app
   - App Router pages, API routes, auth, Prisma schema, UI components
 - Root files
-  - `docker-compose.yml`
   - `init.sql`
   - `.env.example`
-  - `start.sh`
+  - `Start-Dashboard.ps1` / `Start-Desktop.ps1`
+  - `docker-compose.yml`
 
 ## Main Commands
 

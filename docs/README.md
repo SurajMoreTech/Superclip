@@ -71,7 +71,7 @@ The current repository snapshot includes:
 
 - `frontend/`: the main Next.js application
 - `backend/`: the FastAPI API and ARQ worker code
-- Root-level infrastructure files such as `docker-compose.yml`, `init.sql`, `.env.example`, and `start.sh`
+- Root-level files such as `init.sql`, `.env.example`, `Start-Dashboard.ps1`, `Start-Desktop.ps1`, and `docker-compose.yml`
 
 ## Recommended Reading Paths
 
@@ -98,6 +98,4 @@ This new docs tree replaces the need to hunt across several markdown files, but 
 
 - [`README.md`](../README.md)
 - [`QUICKSTART.md`](../QUICKSTART.md)
-- [`CLAUDE.md`](../CLAUDE.md)
-- [`REFACTORING_COMPLETE.md`](../REFACTORING_COMPLETE.md)
 - [`backend/REFACTORING_GUIDE.md`](../backend/REFACTORING_GUIDE.md)

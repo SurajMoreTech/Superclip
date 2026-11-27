@@ -26,7 +26,7 @@ This repository contains the web app, processing backend, and MCP client:
 - `mcp/`: Python MCP server that connects to the REST API.
 - `backend/src/media/`: transcription, captions, timeline, reframing, and ffmpeg helpers.
 
-Infra and bootstrap files live at the root: `docker-compose.yml`, `init.sql`, `.env.example`, and `start.sh`.
+Infra and bootstrap files live at the root: `init.sql`, `.env.example`, `Start-Dashboard.ps1`, `Start-Desktop.ps1`, and `docker-compose.yml`.
 
 A video worker may run on a different machine from the API (`docs/render-worker.md`). State that another process needs belongs in PostgreSQL, Redis, or the media bucket. Files under `TEMP_DIR` are scratch for the machine that wrote them.
 

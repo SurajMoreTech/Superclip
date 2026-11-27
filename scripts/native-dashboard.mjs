@@ -97,7 +97,7 @@ if (config.DATABASE_URL) {
     ubuntu(["-u", "root", "--", "systemctl", "start", "postgresql", "redis-server"]);
   } catch (err) {
     throw Error(
-      `Could not start PostgreSQL/Redis in WSL distro '${distro}'. Either use Docker (docker compose up -d --build) or set DATABASE_URL in .env. (${err.message})`
+      `Could not start PostgreSQL/Redis in WSL distro '${distro}'. Install and start postgresql and redis-server in WSL, or set DATABASE_URL and REDIS_HOST in .env. (${err.message})`
     );
   }
   const password = createHmac("sha256", config.APP_SETTINGS_ENCRYPTION_KEY).update("native-dashboard-db-v1").digest("hex");
@@ -123,5 +123,5 @@ if (config.DATABASE_URL) {
   launch("wsl.exe", [...wsl, "--", "bash", linuxRoot + "/scripts/native-workers.sh"], { cwd: root, env: backendEnv });
   launch(process.execPath, ["--require", "./server-request-timeout.cjs", next, "start", "-H", "127.0.0.1", "-p", port], { cwd: frontend, env });
 } else {
-  throw Error("Set DATABASE_URL and REDIS_HOST in .env to run natively, or use ./start.sh (Docker Compose).");
+  throw Error("Set DATABASE_URL and REDIS_HOST in .env to run the native dashboard.");
 }
