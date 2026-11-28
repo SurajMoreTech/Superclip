@@ -4,7 +4,7 @@ Turn a long recording into short vertical videos. Paste a supported YouTube, Twi
 
 Developed by [@SurajMoreTech](https://github.com/SurajMoreTech). [Repository](https://github.com/SurajMoreTech/Superclip) · [Report an issue](https://github.com/SurajMoreTech/Superclip/issues)
 
-Superclip is a **modified version of SupoClip**. [Original SupoClip repository](https://github.com/FujiwaraChoki/supoclip) · [Original SupoClip website](https://www.supoclip.com/)
+Superclip is a **modified version of SupoClip**. [Original SupoClip repository](https://github.com/FujiwaraChoki/supoclip) 
 
 ---
 
